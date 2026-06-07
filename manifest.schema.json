@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Agent Extension Manifest",
+  "description": "JSON Schema to validate manifest.yaml used by the agent-extension workspace.",
+  "type": "object",
+  "required": ["zips","dependencies"],
+  "properties": {
+    "dependencies": {
+      "type": "array",
+      "description": "List of dependency constraints required by the agent installer.",
+      "items": {
+        "type": "object",
+        "minProperties": 1,
+        "additionalProperties": {
+          "type": "string",
+          "description": "Version constraint string, e.g. '>=3.8' or '^1.2.0'"
+        }
+      }
+    },
+    "zips": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["path", "version"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Relative filesystem path to the agent zip file (must end with .zip).",
+            "pattern": "^(?!/).+\\.zip$"
+          },
+          "description": {
+            "type": "string",
+            "description": "Human-readable description of the zip entry."
+          },
+          "version": {
+            "type": ["string", "number"],
+            "description": "Semantic version or numeric version. Strings should follow a numeric dotted format like '1.0' or '2.0.1'.",
+            "pattern": "^\\d+(\\.\\d+)*$"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "dependencies": [
+        { "python": ">=3.8" }
+      ],
+      "zips": [
+        { "path": "assets/agent1.zip", "description": "agents zips", "version": "1.0" },
+        { "path": "assets/agent2.zip", "description": "agents zips", "version": "2.0" }
+      ]
+    }
+  ]
+}
